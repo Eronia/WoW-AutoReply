@@ -1,0 +1,7 @@
+## Interface: 16001
+## Title: 烦死了！
+## Notes: 收到指定"蹭帐篷"私聊时自动回复"使用费1G，支持邮寄"。忽略标点全/半角差异。
+## Author: Trae
+## Version: 1.0.0
+
+Core.lua
