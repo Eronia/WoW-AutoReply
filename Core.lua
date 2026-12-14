@@ -1,8 +1,11 @@
 -- 烦死了！：自动回复蹭帐篷私聊
 local ADDON_NAME = "烦死了！"
 
--- 触发句（去掉全部标点与空白后的纯文字），用于比较
-local TARGET = "大佬打扰一下请问可以蹭下帐篷吗"
+-- 触发句列表（每项为去掉全部标点与空白后的纯文字），命中任一则自动回复
+local TARGETS = {
+    "大佬打扰一下请问可以蹭下帐篷吗",
+    "打扰啦求拉进队蹭个帐篷坐满一分钟就退谢谢老哥",
+}
 -- 自动回复内容
 local REPLY = "使用费1G，支持邮寄"
 -- 同一玩家的回复冷却（秒），避免短时间内被刷屏时反复回复
@@ -55,11 +58,15 @@ frame:RegisterEvent("CHAT_MSG_WHISPER")
 frame:SetScript("OnEvent", function(self, event, text, sender)
     if event ~= "CHAT_MSG_WHISPER" or not text or not sender then return end
 
-    if Normalize(text) == TARGET then
-        local now = GetTime()
-        if not lastReply[sender] or (now - lastReply[sender]) >= COOLDOWN then
-            lastReply[sender] = now
-            SendChatMessage(REPLY, "WHISPER", nil, sender)
+    local normalized = Normalize(text)
+    for i = 1, #TARGETS do
+        if normalized == TARGETS[i] then
+            local now = GetTime()
+            if not lastReply[sender] or (now - lastReply[sender]) >= COOLDOWN then
+                lastReply[sender] = now
+                SendChatMessage(REPLY, "WHISPER", nil, sender)
+            end
+            break
         end
     end
 end)
